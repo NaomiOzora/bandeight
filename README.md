@@ -143,8 +143,8 @@ BandEight/
 
 ### 1. Clone & Install
 ```bash
-git clone https://github.com/NaomiOzora/BandEight.git
-cd BandEight
+git clone https://github.com/NaomiOzora/bandeight.git
+cd bandeight
 npm install
 ```
 
@@ -193,3 +193,4 @@ Open `http://localhost:3000` in your browser.
 ## License
 
 Private personal learning platform & portfolio project by **NaomiOzora**.
+
