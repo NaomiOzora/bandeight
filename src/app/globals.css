@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+/* ==========================================================================
+   BandEight Design System — Warm Editorial / Paper-Like (Anti-AI-Slop)
+   Light Mode: "Warm Paper" (Default Siang)
+   Dark Mode:  "Warm Charcoal" (Default Malam / Jam 21.00 WIB)
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  --bg-canvas: #FAF8F5;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F2EFE9;
+  --text-primary: #1F1E1C;
+  --text-secondary: #66615A;
+  --border-subtle: #E6E1D6;
+  --border: #E6E1D6;
+  --accent-primary: #2D5A43;
+  --accent-hover: #224634;
+  --accent-soft: #E9F0EC;
+  --status-error: #B84A39;
+  --status-warning: #B87D2B;
+
+  color-scheme: light;
+}
+
+.dark,
+[data-theme="dark"] {
+  --bg-canvas: #161614;
+  --bg-surface: #1E1E1B;
+  --bg-subtle: #262522;
+  --text-primary: #ECE9E2;
+  --text-secondary: #9E988E;
+  --border-subtle: #2F2E2A;
+  --border: #2F2E2A;
+  --accent-primary: #6FA388;
+  --accent-hover: #84B59B;
+  --accent-soft: #202D26;
+  --status-error: #D97362;
+  --status-warning: #D4A155;
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-subtle: var(--bg-subtle);
+  --color-ink-primary: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-border-subtle: var(--border-subtle);
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-status-error: var(--status-error);
+  --color-status-warning: var(--status-warning);
+
+  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 15.5px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    transition: background-color 150ms ease-out, color 150ms ease-out;
+  }
+
+  /* Strict Mobile-First Editorial Typography Scale */
+  h1 {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    line-height: 1.35;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--text-primary);
+  }
+
+  @media (min-width: 768px) {
+    h1 {
+      font-size: 26px;
+      line-height: 1.3;
+    }
+  }
+
+  h2 {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    line-height: 1.4;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+  }
+
+  /* Accessible focus ring using Forest Sage / Soft Sage */
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Editorial Reading Measure */
+.reading-prose {
+  font-size: 15.5px;
+  line-height: 1.7;
+  max-width: 65ch;
+  color: var(--text-primary);
+}
+
+/* Tabular numbers for Study Timer & Band Scores */
+.tabular-timer {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* iPhone Safe Area Helpers */
+.pb-safe-nav {
+  padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px));
+}
+
+.bottom-nav-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
